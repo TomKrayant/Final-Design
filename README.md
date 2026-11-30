@@ -67,8 +67,9 @@ flowchart LR
 
 | 主页 | 统计 | 我的 |
 |:---:|:---:|:---:|
-| <img src="docs/images/screenshot-home.jpg" width="230" alt="主页"> | <img src="docs/images/screenshot-statis.jpg" width="230" alt="统计"> | <img src="docs/images/screenshot-user.jpg" width="230" alt="我的"> |
-| 四项实时指标、姿态识别与定位 | 当日趋势曲线与异常点位 | 宠物档案编辑 |
+| <img src="docs/images/screenshot-home.jpg" width="230" alt="主页：四项实时指标、姿态与定位"> | <img src="docs/images/screenshot-statis.jpg" width="230" alt="统计：当日趋势曲线与异常点位"> | <img src="docs/images/screenshot-user.jpg" width="230" alt="我的：宠物档案编辑"> |
+
+主页展示心率、血氧、体温、环境温湿度四项实时指标，以及姿态识别与地图定位；统计页绘制当日心率趋势曲线并标注异常点位；我的页用于编辑宠物基础档案。
 
 ## 功能特性
 
