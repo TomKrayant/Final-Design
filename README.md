@@ -17,6 +17,7 @@
 ## 目录
 
 - [系统架构](#系统架构)
+- [实物与界面](#实物与界面)
 - [功能特性](#功能特性)
 - [硬件清单](#硬件清单)
 - [软件结构](#软件结构)
@@ -53,6 +54,21 @@ flowchart LR
 ```
 
 设备端只负责采集与上报，不做业务判断；小程序只负责拉取与呈现，不做协议解析。两端通过 OneNET 的**物模型（Thing Model）**解耦，任何一端改动都不影响另一端。
+
+## 实物与界面
+
+### 硬件实物
+
+<img src="docs/images/hardware.jpg" width="560" alt="ESP32-S3 宠物健康监测装置实物">
+
+自绘 PCB 上的器件布局：中央为 ESP32-S3 DevKitC-1（N16R8，板载 WiFi 天线与外置天线座），左侧自上而下依次是 MAX30102 心率血氧模块、MLX90614 红外测温探头、AHT20 温湿度模块；右侧为 MPU6050 六轴模块与带陶瓷天线的 ATGM336H GPS 模块。
+
+### 小程序界面
+
+| 主页 | 统计 | 我的 |
+|:---:|:---:|:---:|
+| <img src="docs/images/screenshot-home.jpg" width="230" alt="主页"> | <img src="docs/images/screenshot-statis.jpg" width="230" alt="统计"> | <img src="docs/images/screenshot-user.jpg" width="230" alt="我的"> |
+| 四项实时指标、姿态识别与定位 | 当日趋势曲线与异常点位 | 宠物档案编辑 |
 
 ## 功能特性
 
@@ -253,14 +269,6 @@ MPU6050 每 100 ms 读取一次原始六轴数据，按 ±4 g（8192 LSB/g）、
 | 数据不留存 | 趋势数据仅存于小程序本地 Storage，换机即丢；云端依赖 OneNET 自带存储 | 自建后端落库，支持更长周期健康报告 |
 | 包体积偏大 | `ec-canvas/echarts.js` 约 1.9 MB，接近主包 2 MB 上限 | 按需裁剪 ECharts 构建，或将其移入分包 |
 | 无佩戴检测 | 未判断传感器是否贴合宠物体表，数据有效性依赖算法侧过滤 | 结合光电容积信号强度与体表温度做佩戴判定 |
-
-<!--
-  界面截图：把图片放进 docs/images/ 后取消下面的注释
-  ## 界面截图
-  | 首页 | 统计 | 我的 |
-  |---|---|---|
-  | ![](docs/images/home.png) | ![](docs/images/statis.png) | ![](docs/images/user.png) |
--->
 
 ## License
 
